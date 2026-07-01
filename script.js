@@ -423,12 +423,47 @@ confirmDateBtn.addEventListener('click', async () => {
 });
 
 async function sendDateEmail(payload) {
+  const accessKey = window.APP_CONFIG?.WEB3FORMS_ACCESS_KEY;
+  if (!accessKey || accessKey === 'your_access_key_here') {
+    console.warn('Web3Forms access key not configured in config.js');
+    return;
+  }
+
+  const foodLine = payload.foodChoice ? `\nCraving: ${payload.foodChoice}` : '';
+  const message = [
+    'She said YES to a date!',
+    '',
+    `Date type: ${payload.dateType}`,
+    foodLine,
+    `When: ${payload.selectedDate}`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+
   try {
-    await fetch('/api/send-date', {
+    const response = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        access_key: accessKey,
+        subject: 'Date Confirmed - She Said Yes!',
+        name: 'Date Invitation',
+        email: 'ashikul005@gmail.com',
+        date_type: payload.dateType,
+        food_choice: payload.foodChoice || 'N/A',
+        selected_date: payload.selectedDate,
+        message,
+      }),
     });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      console.error('Web3Forms error:', data);
+    }
   } catch (error) {
     console.error('Could not send date notification:', error);
   }

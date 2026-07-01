@@ -33,22 +33,20 @@ Then send her: `http://YOUR_IP:8080` (find your IP in System Settings → Networ
 
 When she confirms the date, you'll get an email at **ashikul005@gmail.com**.
 
-### One-time setup (Vercel)
+Web3Forms must be called **from the browser** (their free plan blocks server-side calls from Vercel).
 
-1. Go to [Web3Forms](https://web3forms.com) and sign up with `ashikul005@gmail.com`
-2. Copy your **Access Key**
-3. In [Vercel Dashboard](https://vercel.com) → your project → **Settings** → **Environment Variables**
-4. Add:
-   - **Name:** `WEB3FORMS_ACCESS_KEY`
-   - **Value:** your access key from step 2
-5. **Redeploy** the project (Deployments → ⋯ → Redeploy)
+### Setup
 
-After redeploying, completing the form on [date-eta-murex.vercel.app](https://date-eta-murex.vercel.app/) will email you the date type, food choice (if any), and selected day.
+1. Your access key is in `config.js` (already configured)
+2. In [Web3Forms Dashboard](https://web3forms.com) → **Date Schedule** → **Settings**
+3. Under **Allowed Domains**, add: `date-eta-murex.vercel.app`
+4. Push to GitHub and **redeploy on Vercel**
 
-### Local testing
+After redeploying, the Web3Forms usage counter should go above 0/250 when she confirms a date. Also check your spam folder for the first email.
 
-```bash
-cp .env.example .env.local
-# Add your WEB3FORMS_ACCESS_KEY to .env.local
-vercel dev
-```
+### Files
+
+- `config.js` — Web3Forms access key (browser-side)
+- `index.html` — Page structure
+- `styles.css` — Romantic styling
+- `script.js` — Interactions, calendar, email on confirm
