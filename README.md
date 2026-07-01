@@ -33,20 +33,32 @@ Then send her: `http://YOUR_IP:8080` (find your IP in System Settings → Networ
 
 When she confirms the date, you'll get an email at **ashikul005@gmail.com**.
 
-Web3Forms must be called **from the browser** (their free plan blocks server-side calls from Vercel).
+Web3Forms must be called **from the browser** (their free plan blocks server-side calls).
 
-### Setup
+### Setup (already done)
 
-1. Your access key is in `config.js` (already configured)
-2. In [Web3Forms Dashboard](https://web3forms.com) → **Date Schedule** → **Settings**
-3. Under **Allowed Domains**, add: `date-eta-murex.vercel.app`
-4. Push to GitHub and **redeploy on Vercel**
+- Access key is in `config.js`
+- Site: [date-schedule-one.vercel.app](https://date-schedule-one.vercel.app/)
 
-After redeploying, the Web3Forms usage counter should go above 0/250 when she confirms a date. Also check your spam folder for the first email.
+**Allowed Domains is a Pro-only feature** — you don't need it on the free plan.
+
+### If email still doesn't arrive
+
+1. **Test the form** on your live site, then check Web3Forms → **Date Schedule** → **Submissions** tab
+   - If a submission appears there but no email → check **Spam**, **Promotions**, and **Updates** in Gmail
+   - If nothing appears in Submissions → open browser DevTools (F12) → Console, test again, and look for errors
+
+2. **Verify your email** in Web3Forms → **Linked Emails** — make sure `ashikul005@gmail.com` is verified
+
+3. **Add to contacts:** `notify@web3forms.com` so emails don't go to spam
+
+4. If submissions show in dashboard but never arrive, your email may be on a bounce list — [contact Web3Forms support](https://web3forms.com/help?contact=true)
+
+See [Web3Forms troubleshooting](https://docs.web3forms.com/getting-started/troubleshooting) for more help.
 
 ### Files
 
-- `config.js` — Web3Forms access key (browser-side)
+- `config.js` — Web3Forms access key
 - `index.html` — Page structure
 - `styles.css` — Romantic styling
 - `script.js` — Interactions, calendar, email on confirm

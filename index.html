@@ -141,6 +141,17 @@
     </section>
   </main>
 
+  <!-- Hidden Web3Forms submission (matches official setup format) -->
+  <form id="notify-form" action="https://api.web3forms.com/submit" method="POST" class="visually-hidden" aria-hidden="true">
+    <input type="hidden" name="access_key" id="w3-access-key" value="">
+    <input type="hidden" name="subject" id="w3-subject" value="Date Confirmed - She Said Yes!">
+    <input type="hidden" name="from_name" value="Date Invitation App">
+    <input type="text" name="name" id="w3-name" value="She said Yes" required>
+    <input type="email" name="email" id="w3-email" value="ashikul005@gmail.com" required>
+    <textarea name="message" id="w3-message" required></textarea>
+    <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+  </form>
+
   <script src="config.js"></script>
   <script src="script.js"></script>
 </body>

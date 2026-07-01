@@ -440,34 +440,32 @@ async function sendDateEmail(payload) {
     .filter(Boolean)
     .join('\n');
 
+  const form = document.getElementById('notify-form');
+  document.getElementById('w3-access-key').value = accessKey;
+  document.getElementById('w3-message').value = message;
+
   try {
-    const response = await fetch('https://api.web3forms.com/submit', {
+    const response = await fetch(form.action, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify({
-        access_key: accessKey,
-        subject: 'Date Confirmed - She Said Yes!',
-        name: 'Date Invitation',
-        email: 'ashikul005@gmail.com',
-        date_type: payload.dateType,
-        food_choice: payload.foodChoice || 'N/A',
-        selected_date: payload.selectedDate,
-        message,
-      }),
+      body: new FormData(form),
     });
 
     const data = await response.json();
 
-    if (!response.ok || !data.success) {
-      console.error('Web3Forms error:', data);
+    if (response.ok && data.success) {
+      console.log('Date notification sent:', data.message);
+      return;
     }
+
+    console.error('Web3Forms error:', data);
   } catch (error) {
     console.error('Could not send date notification:', error);
   }
 }
+
+// Set access key on load
+document.getElementById('w3-access-key').value =
+  window.APP_CONFIG?.WEB3FORMS_ACCESS_KEY || '';
 
 function startFlowerShower() {
   const container = document.querySelector('.flower-shower');
