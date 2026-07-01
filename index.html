@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffd6e8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Will You Go On A Date With Me? 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="floating-hearts" aria-hidden="true"></div>
+
+  <main class="app">
+    <!-- Step 1: The Question -->
+    <section id="step-question" class="step active">
+      <div class="card">
+        <div class="rose-icon">🌹</div>
+        <h1>Will you go on a date with me?</h1>
+        <p class="subtitle">I've been thinking about you all day...</p>
+        <div class="button-group question-buttons">
+          <button id="btn-yes" class="btn btn-yes">Yes! 💖</button>
+          <button id="btn-no" class="btn btn-no" type="button">No</button>
+        </div>
+        <p id="no-hint" class="no-hint hidden">Are you sure? The No button seems shy... 😊</p>
+      </div>
+    </section>
+
+    <!-- Step 2: Date Options -->
+    <section id="step-options" class="step">
+      <div class="card">
+        <h2>Pick our perfect date 💕</h2>
+        <p class="subtitle">Choose what sounds most romantic to you</p>
+        <div class="date-options">
+          <button class="date-option" data-date="Movie Date">
+            <span class="option-icon">🎬</span>
+            <span class="option-title">Movie Date</span>
+            <span class="option-desc">Lights dim, popcorn ready, just us</span>
+          </button>
+          <button class="date-option" data-date="Home Movie Date">
+            <span class="option-icon">🏠</span>
+            <span class="option-title">Home Movie Date</span>
+            <span class="option-desc">Cozy blankets, your favorite film, cuddles</span>
+          </button>
+          <button class="date-option" data-date="Food Date">
+            <span class="option-icon">🍽️</span>
+            <span class="option-title">Food Date</span>
+            <span class="option-desc">Delicious food and even better company</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Food Choice (Food Date only) -->
+    <section id="step-food" class="step">
+      <div class="card">
+        <h2>What do you feel like eating? 🍽️</h2>
+        <p class="subtitle">Pick a craving, or tell me your own...</p>
+        <div class="food-options">
+          <button class="food-option" data-food="Thai food">
+            <span class="option-icon">🍜</span>
+            <span class="option-title">Thai food</span>
+          </button>
+          <button class="food-option" data-food="Pizza">
+            <span class="option-icon">🍕</span>
+            <span class="option-title">Pizza</span>
+          </button>
+          <button class="food-option" data-food="Steak">
+            <span class="option-icon">🥩</span>
+            <span class="option-title">Steak</span>
+          </button>
+          <button class="food-option" data-food="Burger">
+            <span class="option-icon">🍔</span>
+            <span class="option-title">Burger</span>
+          </button>
+          <button class="food-option" data-food="Sushi">
+            <span class="option-icon">🍣</span>
+            <span class="option-title">Sushi</span>
+          </button>
+          <button class="food-option" data-food="others">
+            <span class="option-icon">✨</span>
+            <span class="option-title">Others</span>
+          </button>
+        </div>
+        <div id="food-other-wrap" class="food-other-wrap hidden">
+          <label for="food-other-input" class="food-other-label">Tell me what you're craving</label>
+          <input
+            type="text"
+            id="food-other-input"
+            class="food-other-input"
+            placeholder="e.g. tacos, pasta, biryani..."
+            maxlength="80"
+            autocomplete="off"
+          >
+        </div>
+        <button id="confirm-food" class="btn btn-yes food-continue hidden" disabled>Continue 💕</button>
+      </div>
+    </section>
+
+    <!-- Step 4: Calendar -->
+    <section id="step-calendar" class="step">
+      <div class="card card-wide">
+        <h2>When shall we meet? 📅</h2>
+        <p class="subtitle">Pick the day that makes your heart flutter</p>
+        <p id="selected-date-type" class="selected-type"></p>
+        <div class="calendar-wrapper">
+          <div class="calendar-header">
+            <button id="prev-month" class="cal-nav" aria-label="Previous month">‹</button>
+            <h3 id="month-year"></h3>
+            <button id="next-month" class="cal-nav" aria-label="Next month">›</button>
+          </div>
+          <div class="calendar-weekdays">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+            <span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div id="calendar-days" class="calendar-days"></div>
+        </div>
+        <button id="confirm-date" class="btn btn-yes" disabled>Confirm Our Date 💝</button>
+      </div>
+    </section>
+
+    <!-- Step 5: Congratulations -->
+    <section id="step-congrats" class="step">
+      <div class="card congrats-card">
+        <div class="flower-shower" aria-hidden="true"></div>
+        <div class="congrats-content">
+          <h1>It's a Date! 💐</h1>
+          <p class="congrats-message">I can't wait to spend this special time with you.</p>
+          <div class="final-details">
+            <p><span class="detail-label">Our Date:</span> <span id="final-date-type"></span></p>
+            <p id="final-food-row" class="hidden"><span class="detail-label">Craving:</span> <span id="final-food"></span></p>
+            <p><span class="detail-label">When:</span> <span id="final-date"></span></p>
+          </div>
+          <div class="big-heart">💕</div>
+          <p class="love-note">You make every day feel like Valentine's Day.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
