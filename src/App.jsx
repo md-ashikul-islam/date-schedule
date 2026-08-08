@@ -295,10 +295,8 @@ export default function App() {
               <p className="mx-auto mt-3 max-w-md text-center text-[13px] italic text-ink-soft/80">
                 And yes, I&apos;ll bet you 5000 taka you can&apos;t press no.
               </p>
-              <div className="mt-6 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
-                <PrimaryButton className="w-full sm:w-auto" onClick={() => setStep('options')}>
-                  Yes, my love
-                </PrimaryButton>
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-8">
+                <PrimaryButton onClick={() => setStep('options')}>Yes, my love</PrimaryButton>
                 <NoButton onHint={() => setShowNoHint(true)} />
               </div>
               {showNoHint && (

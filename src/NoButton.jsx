@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 
 const DESKTOP_JUMP = 88;
-const MOBILE_JUMP = 56;
+const COMPACT_W = 92;
 const PADDING = 12;
 const DIRECTIONS = [
   { x: 1, y: 0 },
@@ -11,7 +11,7 @@ const DIRECTIONS = [
 ];
 
 const btnClass =
-  'inline-flex h-[52px] w-full min-w-[5.75rem] items-center justify-center rounded-full border border-rose/30 bg-white px-7 text-[15px] font-medium text-ink-soft sm:w-auto';
+  'inline-flex h-[52px] min-w-[5.75rem] shrink-0 items-center justify-center rounded-full border border-rose/30 bg-white px-7 text-[15px] font-medium text-ink-soft';
 
 export default function NoButton({ onHint }) {
   const btnRef = useRef(null);
@@ -19,7 +19,7 @@ export default function NoButton({ onHint }) {
   const escapedRef = useRef(false);
   const [escaped, setEscaped] = useState(false);
   const [pos, setPos] = useState({ x: 0, y: 0 });
-  const [size, setSize] = useState({ w: 92, h: 52 });
+  const [size, setSize] = useState({ w: COMPACT_W, h: 52 });
 
   function limits(w, h) {
     const width = window.innerWidth;
@@ -32,6 +32,12 @@ export default function NoButton({ onHint }) {
     };
   }
 
+  function jumpDistance(dir, isMobile) {
+    if (!isMobile) return DESKTOP_JUMP;
+    if (dir.x !== 0) return Math.round(window.innerWidth * 0.55);
+    return Math.round(window.innerHeight * 0.32);
+  }
+
   function jump(e) {
     e.preventDefault();
     e.stopPropagation();
@@ -40,14 +46,15 @@ export default function NoButton({ onHint }) {
     if (!el) return;
 
     const rect = el.getBoundingClientRect();
-    const w = rect.width || size.w;
+    const isMobile = window.innerWidth < 640;
+    const w = isMobile ? COMPACT_W : rect.width || size.w;
     const h = rect.height || size.h;
     const dir = DIRECTIONS[jumpIndex.current % DIRECTIONS.length];
     jumpIndex.current += 1;
-    const jumpPx = window.innerWidth < 640 ? MOBILE_JUMP : DESKTOP_JUMP;
+    const jumpPx = jumpDistance(dir, isMobile);
     const box = limits(w, h);
 
-    const startX = escapedRef.current ? pos.x : rect.left;
+    const startX = escapedRef.current ? pos.x : rect.left + (rect.width - w) / 2;
     const startY = escapedRef.current ? pos.y : rect.top;
 
     const next = {
