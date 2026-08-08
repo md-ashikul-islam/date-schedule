@@ -6,6 +6,12 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+button,
+input,
+textarea {
+  touch-action: manipulation;
+}
+
 body {
   margin: 0;
   min-height: 100dvh;
@@ -138,7 +144,7 @@ body {
   left: 8%;
   top: 12%;
   z-index: 9999;
-  width: min(220px, 62vw);
+  width: min(160px, 46vw);
   height: auto;
   border-radius: 14px;
   pointer-events: none;
@@ -146,10 +152,26 @@ body {
   animation: floatGif 9s ease-in-out infinite;
 }
 
+@media (min-width: 640px) {
+  .no-float-gif {
+    width: min(220px, 62vw);
+  }
+}
+
 @keyframes floatGif {
-  0% { left: 6%; top: 72%; }
-  25% { left: 70%; top: 16%; }
-  50% { left: 18%; top: 10%; }
-  75% { left: 74%; top: 64%; }
-  100% { left: 6%; top: 72%; }
+  0% { left: 4%; top: 78%; }
+  25% { left: 52%; top: 18%; }
+  50% { left: 10%; top: 12%; }
+  75% { left: 48%; top: 70%; }
+  100% { left: 4%; top: 78%; }
+}
+
+@media (min-width: 640px) {
+  @keyframes floatGif {
+    0% { left: 6%; top: 72%; }
+    25% { left: 70%; top: 16%; }
+    50% { left: 18%; top: 10%; }
+    75% { left: 74%; top: 64%; }
+    100% { left: 6%; top: 72%; }
+  }
 }

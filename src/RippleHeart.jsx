@@ -3,7 +3,7 @@ const HEART =
 
 export default function RippleHeart() {
   return (
-    <div className="relative mx-auto h-36 w-36" aria-hidden="true">
+    <div className="relative mx-auto h-24 w-24 sm:h-36 sm:w-36" aria-hidden="true">
       <svg viewBox="0 0 120 120" className="h-full w-full overflow-visible">
         {[0, 1, 2].map((i) => (
           <path

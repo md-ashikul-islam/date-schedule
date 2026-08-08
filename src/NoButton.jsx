@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 
-const JUMP = 88;
+const DESKTOP_JUMP = 88;
+const MOBILE_JUMP = 56;
 const PADDING = 12;
 const DIRECTIONS = [
   { x: 1, y: 0 },
@@ -10,7 +11,7 @@ const DIRECTIONS = [
 ];
 
 const btnClass =
-  'inline-flex h-[52px] min-w-[5.75rem] items-center justify-center rounded-full border border-rose/30 bg-white px-7 text-[15px] font-medium text-ink-soft';
+  'inline-flex h-[52px] w-full min-w-[5.75rem] items-center justify-center rounded-full border border-rose/30 bg-white px-7 text-[15px] font-medium text-ink-soft sm:w-auto';
 
 export default function NoButton({ onHint }) {
   const btnRef = useRef(null);
@@ -43,14 +44,15 @@ export default function NoButton({ onHint }) {
     const h = rect.height || size.h;
     const dir = DIRECTIONS[jumpIndex.current % DIRECTIONS.length];
     jumpIndex.current += 1;
+    const jumpPx = window.innerWidth < 640 ? MOBILE_JUMP : DESKTOP_JUMP;
     const box = limits(w, h);
 
     const startX = escapedRef.current ? pos.x : rect.left;
     const startY = escapedRef.current ? pos.y : rect.top;
 
     const next = {
-      x: Math.min(Math.max(startX + dir.x * JUMP, box.minX), box.maxX),
-      y: Math.min(Math.max(startY + dir.y * JUMP, box.minY), box.maxY),
+      x: Math.min(Math.max(startX + dir.x * jumpPx, box.minX), box.maxX),
+      y: Math.min(Math.max(startY + dir.y * jumpPx, box.minY), box.maxY),
     };
 
     setSize({ w, h });
