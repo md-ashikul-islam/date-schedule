@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: #faf3ee;
+  color: #3a2428;
+  font-family: Outfit, system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+.grain {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(4deg); }
+}
+
+.sway {
+  transform-origin: 70px 120px;
+  animation: sway 4.2s ease-in-out infinite;
+}
+
+.origin-bottom {
+  transform-origin: center bottom;
+}
+
+@keyframes heartRipple {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.heart-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heartRipple 2.25s ease-out infinite;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  18% { transform: scale(1.08); }
+  32% { transform: scale(1); }
+  46% { transform: scale(1.06); }
+}
+
+.heart-beat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heartBeat 1.6s ease-in-out infinite;
+}
+
+.stick-dancer {
+  transform-box: fill-box;
+  transform-origin: 0px 0px;
+  animation: stickBounce 0.55s ease-in-out infinite;
+}
+
+.stick-dancer-b {
+  animation-name: stickBounceAlt;
+}
+
+.stick-arms {
+  transform-box: fill-box;
+  transform-origin: 0px -36px;
+  animation: stickWave 0.55s ease-in-out infinite;
+}
+
+.stick-legs {
+  transform-box: fill-box;
+  transform-origin: 0px -14px;
+  animation: stickKick 0.55s ease-in-out infinite;
+}
+
+.stick-couple {
+  transform-box: fill-box;
+  transform-origin: 0px 0px;
+  animation: coupleSway 2.2s ease-in-out infinite;
+}
+
+.stick-confetti {
+  animation: confettiPop 1.4s ease-in-out infinite;
+}
+
+.stick-confetti-b { animation-delay: -0.4s; }
+.stick-confetti-c { animation-delay: -0.8s; }
+
+@keyframes stickBounce {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-14px) rotate(8deg); }
+}
+
+@keyframes stickBounceAlt {
+  0%, 100% { transform: translateY(-12px) rotate(7deg); }
+  50% { transform: translateY(0) rotate(-8deg); }
+}
+
+@keyframes stickWave {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(22deg); }
+}
+
+@keyframes stickKick {
+  0%, 100% { transform: rotate(10deg); }
+  50% { transform: rotate(-12deg); }
+}
+
+@keyframes coupleSway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes confettiPop {
+  0%, 100% { transform: translateY(0); opacity: 0.9; }
+  50% { transform: translateY(-10px); opacity: 0.35; }
+}
+
+.no-float-gif {
+  position: fixed;
+  left: 8%;
+  top: 12%;
+  z-index: 9999;
+  width: min(220px, 62vw);
+  height: auto;
+  border-radius: 14px;
+  pointer-events: none;
+  box-shadow: 0 12px 40px rgba(43, 38, 34, 0.25);
+  animation: floatGif 9s ease-in-out infinite;
+}
+
+@keyframes floatGif {
+  0% { left: 6%; top: 72%; }
+  25% { left: 70%; top: 16%; }
+  50% { left: 18%; top: 10%; }
+  75% { left: 74%; top: 64%; }
+  100% { left: 6%; top: 72%; }
+}
